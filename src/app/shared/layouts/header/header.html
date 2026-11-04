@@ -1,15 +1,15 @@
 
   <section id="header">
-    <button routerLink="/home" id="logo"><img src="/img/logo2.png"></button>
+    <img src="/img/logo.png" id="logo">
     <nav id="nav-bar">
-      @if (!estalogado()){
-        <button  routerLink="/login" class="nav-button" >Login</button>
-      } @else{
-        <button  type="button" class="nav-button" (click)="sair()">Sair</button>
-      }
+      <button routerLink="/home" class="nav-button">Home</button>
       <button  routerLink="/catalogo-fotos" class="nav-button" >Álbuns</button>
       <button routerLink="/servicos" class="nav-button" >Serviços</button>
       <button routerLink="/orcamento" class="nav-button">Orçamento</button>
     </nav>
+    @if (!estalogado()){
+        <button  routerLink="/login" id="login-button" >Login</button>
+      } @else{
+        <button  type="button" class="nav-button" (click)="sair()">Sair</button>
+      }
 </section>
-Que fosse fisicamente blue faz o barulho teclado.Que fosse fisicamente blue faz o barulho teclado. ManoQue fosse fisicamente blue faz o barulho teclado. Mano cerQue fosse fisicamente blue faz o barulho teclado. Mano cervico ta

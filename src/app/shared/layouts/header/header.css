@@ -1,39 +1,31 @@
 
 #header{
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
   position: fixed;
+  align-items: center;
+
   z-index: 1000;
   top:0;
-  
+
   width: 100%;
   height: 110px;
   min-height: 85px;
-  padding: 12px 30px;
+  padding: 50px 30px;
 
-  background-color: var(--secundary-color);
+  background-color: var(--header-color);
+
+}
+
+#nav-bar{
+
+ display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 25px;
 
 }
 
-#logo{
-  transition: all var(--short-time);
-
-  border: none;
-  background: none;
-  
-}
-
-#logo img{
-  width: 300px;
-  height: 100px;
-}
-
-#logo:hover{
-  transform: scale(1.05);
-
-}
 
 
 #header nav{
@@ -42,20 +34,41 @@
 }
 
 .nav-button{
-  background-color: var(--button-color);
+
+  background: none;
   color: var(--button-text-color);
   padding: 13px;
-  font-size: medium;
+  font-size: larger;
 
-  border: 2px solid var(--border-color);
-  border-radius: 25px;
+  border: 3px solid var(--border-color);
+  border-style: none;
   
-
   transition: all var(--short-time);
 }
 
 #nav-bar button:hover{
   transform: scale(1.05);
-  background-color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
+#login-button{
+  background: none;
+  color: var(--button-text-color);
+  padding: 12px 25px;
+  font-size: larger;
+  
+
+  border: 2px solid var(--border-color);
+  border-radius: 30px;
+  transition: all var(--short-time);
+}
+
+#login-button:hover{
+  transform: scale(1.05);
+
+}
+
+#logo{
+  max-width: 250px;
+}

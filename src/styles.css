@@ -15,7 +15,8 @@ a, button:hover{
     /* Cores principais */
 
     --primary-color: #d8c3a5;
-    --secundary-color: #650017;
+    --secundary-color: #650018;
+    --header-color:#000000c4;
     --accent-color: #a43a20;
     --background-color: #171312;
     --text-color: #ead9c2;
@@ -25,7 +26,7 @@ a, button:hover{
 
     --card-color: #29211e;
     --text-light-color: #f5e8d5;
-    --border-color: #59443b;
+    --border-color: #e8d6bb;
     --hover-color: #451307;
     --accent-hover-color: #7d2815;
 
