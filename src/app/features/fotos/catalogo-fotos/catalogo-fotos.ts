@@ -1,96 +1,193 @@
-import { Component, signal, computed, effect, inject } from '@angular/core';
-import { Foto } from '../foto/foto';
-import { MatButtonModule} from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { FotoAleatoria } from '../../../core/models/foto';
-import { FotosService } from '../../../core/services/foto.service';
 
-export interface FotoPortfolio {
-  id: number;
-  categoria: string;
-  url: string;
-  titulo: string;
+import { Component, signal, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { forkJoin } from 'rxjs';
+
+interface UnsplashFoto {
+  id: string;
+  urls: {
+    regular: string;
+  };
+  user: {
+    name: string;
+    links: {
+      html: string;
+    };
+  };
 }
 
+interface UnsplashResposta {
+  results: UnsplashFoto[];
+}
 
+interface Album {
+  id: number;
+  titulo: string;
+  pesquisa: string;
+  imagem: string;
+  fotografo: string;
+  linkFotografo: string;
+}
 
 @Component({
   selector: 'app-catalogo-fotos',
-  imports: [Foto, MatButtonModule, MatCardModule],
   templateUrl: './catalogo-fotos.html',
-  styleUrl: './catalogo-fotos.css',
+  styleUrl: './catalogo-fotos.css'
 })
-
 export class CatalogoFotos {
- fotosService = inject(FotosService);
-  fotos = signal<FotoAleatoria[]>([]);
 
-  categorias = ['todos', 'casamentos', 'gestantes', 'família', 'corporativo', 'eventos', 'infantil'];
-  categoriaAtiva = signal<string>('todos');
+  private http = inject(HttpClient);
 
-  pesquisa = signal<string>('');
-  fotoSelecionada = signal<FotoPortfolio | null>(null);
+  // COLOQUE SUA ACCESS KEY AQUI
+  private readonly accessKey = 'bjE8yRcMzRyH5zzxVPgzV8pDXJ11RpxwOVG_nFOQtfY';
 
+  carregando = signal<boolean>(true);
+  erro = signal<boolean>(false);
 
- /* fotos = signal<FotoPortfolio[]>([
-      { id: 1,
-        url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Zm90byUyMGRlJTIwY2FzYW1lbnRvfGVufDB8fDB8fHww', 
-        categoria: 'casamentos', 
-        titulo: 'Sim de Ouro' 
+  albumSelecionado = signal<number | null>(null);
+
+  albuns = signal<Album[]>([
+    {
+      id: 1,
+      titulo: 'Gestantes',
+      pesquisa: 'pregnancy maternity photoshoot',
+      imagem: '',
+      fotografo: '',
+      linkFotografo: ''
+    },
+    {
+      id: 2,
+      titulo: 'Casamentos',
+      pesquisa: 'wedding photography',
+      imagem: '',
+      fotografo: '',
+      linkFotografo: ''
+    },
+    {
+      id: 3,
+      titulo: 'Família',
+      pesquisa: 'family photography',
+      imagem: '',
+      fotografo: '',
+      linkFotografo: ''
+    },
+    {
+      id: 4,
+      titulo: 'Natureza',
+      pesquisa: 'beautiful nature landscape',
+      imagem: '',
+      fotografo: '',
+      linkFotografo: ''
+    },
+    {
+      id: 5,
+      titulo: 'Infantil',
+      pesquisa: 'children portrait photography',
+      imagem: '',
+      fotografo: '',
+      linkFotografo: ''
+    },
+    {
+      id: 6,
+      titulo: 'Corporativo',
+      pesquisa: 'professional business portrait',
+      imagem: '',
+      fotografo: '',
+      linkFotografo: ''
+    },
+    {
+      id: 7,
+      titulo: 'Eventos',
+      pesquisa: 'event photography celebration',
+      imagem: '',
+      fotografo: '',
+      linkFotografo: ''
+    },
+    {
+      id: 8,
+      titulo: 'Ensaios',
+      pesquisa: 'portrait photoshoot',
+      imagem: '',
+      fotografo: '',
+      linkFotografo: ''
+    }
+  ]);
+
+  constructor() {
+    this.carregarAlbuns();
+  }
+
+  carregarAlbuns(): void {
+
+    this.carregando.set(true);
+    this.erro.set(false);
+
+   if (!this.accessKey) {
+      console.error('Informe sua Access Key da Unsplash.');
+
+      this.erro.set(true);
+      this.carregando.set(false);
+      return;
+    }
+
+    const requisicoes = this.albuns().map(album =>
+      this.http.get<UnsplashResposta>(
+        'https://api.unsplash.com/search/photos',
+        {
+          params: {
+            query: album.pesquisa,
+            per_page: '1',
+            orientation: 'landscape'
+          },
+          headers: {
+            Authorization: `Client-ID ${this.accessKey}`
+          }
+        }
+      )
+    );
+
+    forkJoin(requisicoes).subscribe({
+
+      next: (respostas) => {
+
+        const albunsAtualizados: Album[] =
+          this.albuns().map((album, index) => {
+
+            const foto = respostas[index].results[0];
+
+            return {
+              ...album,
+              imagem: foto?.urls?.regular ?? '',
+              fotografo: foto?.user?.name ?? '',
+              linkFotografo: foto?.user?.links?.html ?? ''
+            };
+
+          });
+
+        this.albuns.set(albunsAtualizados);
+
+        this.carregando.set(false);
+
       },
-      { id: 2, 
-        url: 'https://plus.unsplash.com/premium_photo-1683121240815-c9f929b2539e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Zm90byUyMGRlJTIwZW5zYWlvJTIwZGUlMjBnZXN0YW50ZXxlbnwwfHwwfHx8MA%3D%3D', 
-        categoria: 'gestantes', 
-        titulo: 'Ensaio de gestante' 
-      },
-      { id: 3, 
-        url: 'https://plus.unsplash.com/premium_photo-1681911453240-868b65588bde?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Zm90byUyMGRlJTIwZmFtaWxpYXxlbnwwfHwwfHx8MA%3D%3D', 
-        categoria: 'família', 
-        titulo: 'Momento alegre em família' 
-      },
-      { id: 4,
-        url: 'https://media.istockphoto.com/id/2218333101/pt/foto/confident-mature-man-smiling-in-professional-attire-with-a-calm-background.webp?a=1&b=1&s=612x612&w=0&k=20&c=HH-Ayh6H5LQoc4WdEkOBZ-M0i2ueTcMsZj2smEOBYIc=', 
-        categoria: 'corporativo', 
-        titulo: 'Profissional confiante'
-      },
-      { id: 5,
-        url: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Zm90byUyMGRlJTIwZm9ybWF0dXJhYXxlbnwwfHwwfHx8MA%3D%3D', 
-        categoria: 'eventos', 
-        titulo: 'Formatura universitária' 
-      },
-      { id: 6,
-        url: 'https://media.istockphoto.com/id/1268675353/pt/foto/portrait-of-cute-little-girl-outdoors.webp?a=1&b=1&s=612x612&w=0&k=20&c=KC1s0YUgusC_MyMsrxOGLjinpcaFaue2LgdZc0ciFNE=', 
-        categoria: 'infantil', 
-        titulo: 'Criança sorridente ao ar livre' 
+
+      error: (erro) => {
+
+        console.error('Erro ao carregar álbuns:', erro);
+        console.log('Status HTTP:', erro.status);
+        console.log('Mensagem:', erro.message);
+        console.log('Resposta da API:', erro.error);
+
+        this.erro.set(true);
+        this.carregando.set(false);
+
       }
-    ]);
-    */
 
-    carregarFotos(){
-      this.fotosService.buscarFotos().subscribe({
-       next: (dados) => {
-    console.log(dados);
+    });
 
-    const fotos = this.fotosService.transformarFotos(dados);
-    this.fotos.set(fotos);
+  }
+
+  selecionarAlbum(id: number): void {
+    this.albumSelecionado.set(id);
+  }
+
 }
-      })
-    }
-
-    filtrar(categoria: string) {
-        this.categoriaAtiva.set(categoria);
-    }
-
-    pesquisar(evento: Event) {
-        const input = evento.target as HTMLInputElement;
-
-        this.pesquisa.set(input.value);
-    }
-
-
-    constructor(){
-      this.carregarFotos();
-    }
-}
-
-

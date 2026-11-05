@@ -1,30 +1,84 @@
+
 <section id="catalogo-main">
-    <section class="catalogo-header">
-        <span class="categoria-label">
-            OÁSIS PHOTOGRAPHY
-        </span>
-        <h1 class="titulo-pagina">
-            Álbuns 
-        </h1>
-        <p class="subtitulo-pagina">
-            Explore nossos trabalhos e conheça diferentes momentos
-            registrados através da fotografia.
-        </p>
+
+  <header class="catalogo-header">
+
+    <span class="categoria-label">
+      OÁSIS PHOTOGRAPHY
+    </span>
+
+    <h1 class="titulo-pagina">
+      Nossos Álbuns
+    </h1>
+
+    <p class="subtitulo-pagina">
+      Explore nossos trabalhos e escolha o estilo de fotografia
+      que deseja conhecer.
+    </p>
+
+  </header>
+
+  @if (carregando()) {
+
+    <div class="mensagem-estado">
+      <p>Carregando nossos álbuns...</p>
+    </div>
+
+  } @else if (erro()) {
+
+    <div class="mensagem-estado">
+
+      <p>Não foi possível carregar os álbuns.</p>
+
+      <button
+        class="botao-tentar"
+        (click)="carregarAlbuns()"
+      >
+        Tentar novamente
+      </button>
+
+    </div>
+
+  } @else {
+
+    <section class="grid-albuns">
+
+      @for (album of albuns(); track album.id) {
+
+        <article
+          class="album-card"
+          [class.selecionado]="albumSelecionado() === album.id"
+        >
+
+          @if (album.imagem) {
+
+            <img
+              class="album-imagem"
+              [src]="album.imagem"
+              [alt]="'Fotografia de ' + album.titulo"
+            />
+
+          }
+
+          <div class="album-overlay">
+
+            <div class="album-conteudo">
+
+              <h2>{{ album.titulo }}</h2>
+
+             
+
+            </div>
+
+
+          </div>
+
+        </article>
+
+      }
+
     </section>
 
-    
-
-
-    <section class="resultado-info">
-       
-    </section>
-
-    <section class="grid-galeria">
-        @for (foto of fotos(); track foto.id) {
-            <app-foto [id]="foto.id"  [url]="foto.url">
-
-            </app-foto>
-        }
-    </section>
+  }
 
 </section>
