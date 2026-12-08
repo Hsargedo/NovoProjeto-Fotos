@@ -1,5 +1,16 @@
+<!--
+    HOME — ordem das seções (a mesma ordem do home.css):
+    1. #inicio   → banner com imagem e texto
+    2. #albuns   → apresentação + 4 cartões de álbum
+    3. #historia → imagem + texto + imagem
+    4. #estudio  → texto + vídeo
+
+    Toda seção de conteúdo usa a classe "section": é ela que controla o
+    padding (espaço interno) das seções no desktop e no celular.
+-->
 <main id="conteudo-principal">
 
+    <!-- 1. BANNER INICIAL -->
     <section id="inicio" class="banner-inicial">
 
         <img
@@ -24,84 +35,78 @@
 
     </section>
 
+    <!-- 2. ÁLBUNS -->
     <section id="albuns" class="section">
 
-        
-
-        <section class="grade-albuns">
+        <!-- Grade: 1ª coluna = apresentação; as outras 4 = cartões -->
+        <div class="grade-albuns">
 
             <article class="apresentacao-albuns">
 
-            <h2 class="titulo-secao">Nossos Álbuns</h2>
+                <h2 class="titulo-secao">Nossos Álbuns</h2>
 
-            <p>
-                Conheça alguns dos nossos trabalhos e encontre inspiração
-                para registrar seus momentos especiais.
-            </p>
+                <p>
+                    Conheça alguns dos nossos trabalhos e encontre inspiração
+                    para registrar seus momentos especiais.
+                </p>
 
-            <button routerLink="/catalogo-fotos">
-                Ver todos os álbuns ➜
-            </button>
+                <button routerLink="/catalogo-fotos">
+                    Ver todos os álbuns ➜
+                </button>
 
-        </article>
+            </article>
 
             <article class="cartao-album">
-
                 <h3>Casamentos</h3>
-
                 <img
                     src="/img/fotos-portfolio/fotos-portfolio/fotos-casamento/casamento1.jpeg"
                     alt="Fotografia de casamento"
                 >
-
             </article>
 
             <article class="cartao-album">
-
                 <h3>Gestantes</h3>
-
                 <img
                     src="/img/fotos-portfolio/fotos-portfolio/fotos-gestante/gestante1.jpeg"
                     alt="Ensaio fotográfico de gestante"
                 >
-
             </article>
 
             <article class="cartao-album">
-
                 <h3>Família</h3>
-
-
                 <img
                     src="/img/fotos-portfolio/fotos-portfolio/fotos-familia/familia1.jpeg"
                     alt="Fotografia de família"
                 >
-
             </article>
 
             <article class="cartao-album">
-
                 <h3>Infantil</h3>
-
-
                 <img
                     src="/img/fotos-portfolio/fotos-portfolio/fotos-infantil/infantil1.jpeg"
                     alt="Fotografia infantil"
                 >
-
             </article>
 
-        </section>
+        </div>
 
     </section>
 
-     <section id="historia" class="section">
+    <!-- 3. NOSSA HISTÓRIA -->
+    <section id="historia" class="section">
 
-        <section class="conteudo-interno">
+        <!-- Grade de 3 colunas: imagem, texto, imagem -->
+        <div class="grade-historia">
+
             <article>
-                <img src="/img/fotos-home/fotografa.jpg" class="imagempb">
+                <img
+                    src="/img/fotos-home/fotografa.jpg"
+                    class="imagem-historia"
+                    alt="Fotógrafa da Oásis Photography"
+                >
             </article>
-            <article>
+
+            <article class="texto-historia">
                 <h2 class="titulo-secao">
                     Nossa História
                 </h2>
@@ -116,16 +121,23 @@
                 </p>
             </article>
 
-             <article>
-                <img src="/img/fotos-home/estudio.jpg" class="imagempb">
+            <article>
+                <img
+                    src="/img/fotos-home/estudio.jpg"
+                    class="imagem-historia"
+                    alt="Estúdio da Oásis Photography"
+                >
             </article>
-        </section>
+
+        </div>
 
     </section>
 
+    <!-- 4. ESTÚDIO -->
     <section id="estudio" class="section">
 
-        <section class="conteudo-interno conteudo-estudio">
+        <!-- Texto ao lado do vídeo -->
+        <div class="conteudo-interno conteudo-estudio">
 
             <article class="texto-estudio">
 
@@ -143,8 +155,8 @@
                 Seu navegador não suporta vídeos.
             </video>
 
-        </section>
+        </div>
 
     </section>
 
-</main> 
+</main>

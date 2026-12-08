@@ -1,0 +1,167 @@
+<!--
+    HOME — ordem das seções (a mesma ordem do home.css):
+    1. #inicio   → banner com imagem e texto
+    2. #albuns   → apresentação + 4 cartões de álbum
+    3. #historia → imagem + texto + imagem
+    4. #estudio  → texto + vídeo
+
+    Toda seção de conteúdo usa a classe "section": é ela que controla o
+    padding (espaço interno) das seções no desktop e no celular.
+-->
+<main id="conteudo-principal">
+
+    <!-- 1. BANNER INICIAL -->
+    <section id="inicio" class="banner-inicial">
+
+        <img
+            src="/img/fotos-home/Fotógrafa Capturando o Pôr do Sol.png"
+            id="imagem-inicial"
+            alt="Fotógrafa registrando o pôr do sol"
+        >
+
+        <article class="texto-inicial">
+            <p>— SOLUÇÕES EM FOTOGRAFIA</p>
+
+            <h1>Momentos que duram para sempre</h1>
+
+            <h2>
+                Capturamos histórias, emoções e detalhes que tornam cada momento único.
+            </h2>
+
+            <button id="botao-albuns" routerLink="/catalogo-fotos">
+                Conheça nossos álbuns ➜
+            </button>
+        </article>
+
+    </section>
+
+    <!-- 2. ÁLBUNS -->
+    <section id="albuns" class="section">
+
+        <!-- Grade: 1ª coluna = apresentação; as outras 4 = cartões -->
+        <!-- ALTERADO (D6a): era <section>; virou <div> porque é só uma caixa de layout -->
+        <div class="grade-albuns">
+
+            <article class="apresentacao-albuns">
+
+                <h2 class="titulo-secao">Nossos Álbuns</h2>
+
+                <p>
+                    Conheça alguns dos nossos trabalhos e encontre inspiração
+                    para registrar seus momentos especiais.
+                </p>
+
+                <button routerLink="/catalogo-fotos">
+                    Ver todos os álbuns ➜
+                </button>
+
+            </article>
+
+            <article class="cartao-album">
+                <h3>Casamentos</h3>
+                <img
+                    src="/img/fotos-portfolio/fotos-portfolio/fotos-casamento/casamento1.jpeg"
+                    alt="Fotografia de casamento"
+                >
+            </article>
+
+            <article class="cartao-album">
+                <h3>Gestantes</h3>
+                <img
+                    src="/img/fotos-portfolio/fotos-portfolio/fotos-gestante/gestante1.jpeg"
+                    alt="Ensaio fotográfico de gestante"
+                >
+            </article>
+
+            <article class="cartao-album">
+                <h3>Família</h3>
+                <img
+                    src="/img/fotos-portfolio/fotos-portfolio/fotos-familia/familia1.jpeg"
+                    alt="Fotografia de família"
+                >
+            </article>
+
+            <article class="cartao-album">
+                <h3>Infantil</h3>
+                <img
+                    src="/img/fotos-portfolio/fotos-portfolio/fotos-infantil/infantil1.jpeg"
+                    alt="Fotografia infantil"
+                >
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- 3. NOSSA HISTÓRIA -->
+    <section id="historia" class="section">
+
+        <!-- ALTERADO (D2-B + D6a): era <section class="conteudo-interno">;
+             virou <div class="grade-historia"> (classe própria, sem regra para desfazer) -->
+        <div class="grade-historia">
+
+            <article>
+                <!-- ALTERADO (D4 + D6c): classe "imagempb" (sem CSS) → "imagem-historia"; alt adicionado -->
+                <img
+                    src="/img/fotos-home/fotografa.jpg"
+                    class="imagem-historia"
+                    alt="Fotógrafa da Oásis Photography"
+                >
+            </article>
+
+            <!-- ALTERADO (D4): classe "texto-historia" adicionada (gancho para estilizar o texto, ainda sem regra) -->
+            <article class="texto-historia">
+                <h2 class="titulo-secao">
+                    Nossa História
+                </h2>
+
+                <p class="texto-apresentacao">
+                    A Oásis Photography nasceu com o propósito de transformar momentos
+                    especiais em lembranças eternas. Trabalhamos com paixão,
+                    criatividade e atenção aos detalhes para registrar cada emoção
+                    de forma única.   Nosso objetivo é oferecer experiências fotográficas marcantes,
+                    proporcionando conforto, qualidade e resultados que superem
+                    expectativas.
+                </p>
+            </article>
+
+            <article>
+                <!-- ALTERADO (D4 + D6c): classe "imagempb" (sem CSS) → "imagem-historia"; alt adicionado -->
+                <img
+                    src="/img/fotos-home/estudio.jpg"
+                    class="imagem-historia"
+                    alt="Estúdio da Oásis Photography"
+                >
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- 4. ESTÚDIO -->
+    <section id="estudio" class="section">
+
+        <!-- ALTERADO (D6a): era <section>; virou <div> porque é só uma caixa de layout -->
+        <div class="conteudo-interno conteudo-estudio">
+
+            <article class="texto-estudio">
+
+                <h2 class="titulo-secao">Estúdio</h2>
+
+                <p>
+                    Conheça o nosso espaço. Capturamos emoções, histórias e memórias
+                    através da fotografia.
+                </p>
+
+            </article>
+
+            <video controls autoplay muted loop>
+                <source src="/video/video_projeto.mp4" type="video/mp4">
+                Seu navegador não suporta vídeos.
+            </video>
+
+        </div>
+
+    </section>
+
+</main>

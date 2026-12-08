@@ -1,0 +1,379 @@
+/* =====================================================================
+   HOME — home.css
+   ---------------------------------------------------------------------
+   Índice (mesma ordem do home.html):
+     0. Base da página e peças comuns (.section, .conteudo-interno, títulos)
+     1. Banner inicial  (#inicio)
+     2. Álbuns          (#albuns)
+     3. Nossa História  (#historia)
+     4. Estúdio         (#estudio)
+     5. Responsivo      (@media 900px, 700px, 420px)
+
+   ONDE MEXER NOS ESPAÇAMENTOS
+     - Padding das seções ........ .section (todas)  |  #albuns (só Álbuns)
+     - Gap das grades ............ .grade-albuns, .grade-historia, .conteudo-estudio
+     - Largura máxima do Estúdio . .conteudo-interno
+     - Celular ................... bloco 5, mesmo seletor do desktop
+   ===================================================================== */
+
+
+/* =====================================================================
+   0. BASE E PEÇAS COMUNS
+   ===================================================================== */
+
+#conteudo-principal {
+    background-color: var(--background-color);
+}
+
+/* ALTERADO (D1-B): esta é agora a ÚNICA regra de padding das seções.
+   Antes ela só existia no celular e era vencida pelos IDs #albuns e
+   #historia. Vale para desktop e celular (o valor é o mesmo).
+   Para mudar o espaço interno de todas as seções, mexa aqui. */
+.section {
+    padding: 30px 20px;
+}
+
+/* Caixa centralizada com largura máxima. Hoje só o Estúdio usa. */
+.conteudo-interno {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.titulo-secao {
+    margin-bottom: 20px;
+    color: var(--secundary-color);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* ALTERADO (1d): antes listava #historia, #estudio e #albuns; agora usa
+   só .titulo-secao, que cobre os mesmos três títulos. A regra extra
+   "margin-left: 0; margin-right: auto" de #historia foi removida porque
+   repetia o padrão (linha alinhada à esquerda). */
+.titulo-secao::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    margin-top: 10px;
+    background-color: var(--accent-color);
+    border-radius: 5px;
+}
+
+
+/* =====================================================================
+   1. BANNER INICIAL (#inicio)
+   ===================================================================== */
+
+/* ALTERADO (1e): "width: 100%" removido (uma section já ocupa 100%).
+   position: relative serve de referência para o .texto-inicial. */
+.banner-inicial {
+    position: relative;
+}
+
+#imagem-inicial {
+    display: block;
+    width: 100%;
+    height: 520px;          /* celular: ver bloco 5 (420px) */
+    object-fit: cover;
+}
+
+/* Texto por cima da imagem, centralizado na vertical. */
+.texto-inicial {
+    position: absolute;
+    top: 50%;
+    left: 10%;              /* celular: ver bloco 5 (6%) */
+    transform: translateY(-50%);
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    max-width: 520px;
+    color: var(--text-color);
+}
+
+/* ALTERADO (1e): "cursor: pointer" removido; o global
+   "button:hover { cursor: pointer }" já faz isso. */
+#botao-albuns {
+    width: fit-content;
+    margin-top: 15px;
+    padding: 10px 25px;
+
+    color: var(--button-text-color);
+    background-color: var(--secundary-color);
+
+    border: none;
+    border-radius: 15px;
+
+    transition: var(--short-time);
+}
+
+#botao-albuns:hover {
+    transform: scale(1.04);
+}
+
+
+/* =====================================================================
+   2. ÁLBUNS (#albuns)
+   ALTERADO (1b): bloco movido do fim do arquivo para cá, na ordem do HTML.
+   ===================================================================== */
+
+/* Álbuns tem laterais maiores (70px) e nada embaixo no desktop.
+   Celular: ver bloco 5 (laterais de 20px). */
+#albuns {
+    background-color: #FFFAF7;
+    padding: 30px 70px 0px;
+}
+
+/* 5 colunas: apresentação + 4 cartões.
+   Celular: 2 colunas (900px) e 1 coluna (420px), ver bloco 5. */
+.grade-albuns {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: stretch;
+    gap: 20px;
+}
+
+.apresentacao-albuns {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.apresentacao-albuns p {
+    color: #666;
+    line-height: 1.7;
+}
+
+/* ALTERADO (1e): "cursor: pointer" removido (o global já cobre). */
+.apresentacao-albuns button {
+    width: fit-content;
+    padding: 10px 18px;
+
+    color: var(--button-text-color);
+    background-color: var(--secundary-color);
+
+    border: none;
+    border-radius: 12px;
+}
+
+.cartao-album {
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    position: relative;     /* referência para o h3 e o degradê */
+
+    border-radius: 15px;
+    text-align: center;
+
+    box-shadow: 0 4px 12px #00000026;
+    transition: transform 0.3s ease;
+}
+
+.cartao-album:hover {
+    transform: translateY(-5px);
+}
+
+/* Degradê escuro na parte de baixo, para o título ficar legível. */
+.cartao-album::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 45%;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.7),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+/* ALTERADO (1c): as duas regras ".cartao-album h3" viraram uma só.
+   Atenção: margin SOMA com bottom/left. Posição real do título:
+   5px + 8px = 13px do fundo e 10px + 10px = 20px da esquerda. */
+.cartao-album h3 {
+    position: absolute;
+    bottom: 5px;
+    left: 10px;
+    z-index: 1;
+
+    margin: 16px 10px 8px;
+    color: white;
+    font-size: 20px;
+}
+
+.cartao-album img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    margin-top: auto;
+}
+
+
+/* =====================================================================
+   3. NOSSA HISTÓRIA (#historia)
+   ===================================================================== */
+
+/* ALTERADO (D1-B): "padding: 0px 20px" removido. O padding agora vem de
+   .section (30px 20px), então a seção ganhou 30px em cima e embaixo.
+   ALTERADO (1e): background-color removido (igual ao do #conteudo-principal). */
+#historia {
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* ALTERADO (D2-B): era "#historia .conteudo-interno", que precisava
+   desfazer a regra base (max-width: none; margin: 0; width: 100%).
+   Com classe própria, essas linhas deixaram de ser necessárias.
+   Celular: 1 coluna, ver bloco 5. */
+.grade-historia {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 25px;
+}
+
+/* ALTERADO (D4): era "#historia .conteudo-interno article img". */
+.imagem-historia {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.texto-apresentacao {
+    margin-bottom: 15px;
+    color: #cacaca;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================================
+   4. ESTÚDIO (#estudio)
+   ALTERADO (1e): regra "#estudio { background-color }" removida
+   (igual ao do #conteudo-principal).
+   ALTERADO (D1-B): o padding vem de .section; no desktop o Estúdio
+   ganhou 30px em cima/embaixo e 20px nas laterais.
+   ===================================================================== */
+
+/* Texto e vídeo lado a lado. Celular (900px): um embaixo do outro. */
+.conteudo-estudio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.texto-estudio {
+    flex: 1;
+}
+
+.texto-estudio p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+#estudio video {
+    display: block;
+    flex: 1.4;
+    width: 100%;
+    max-width: 650px;       /* 900px: sem limite, ver bloco 5 */
+    height: 300px;          /* 700px: altura automática, ver bloco 5 */
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: var(--section-shadow);
+    background-color: #000;
+}
+
+
+/* =====================================================================
+   5. RESPONSIVO
+   Regra de ouro: no celular, use o MESMO seletor do desktop.
+   ===================================================================== */
+
+/* Tablet e celular grande */
+@media (max-width: 900px) {
+
+    .grade-albuns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .conteudo-estudio {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #estudio video {
+        max-width: none;
+    }
+
+}
+
+/* Celular */
+@media (max-width: 700px) {
+
+    /* ALTERADO (D1-B): a regra ".section { padding: 30px 20px }" saiu
+       daqui porque agora vale para todas as telas (bloco 0). */
+
+    /* ADICIONADO (D1-B): Álbuns com laterais de 20px no celular. */
+    #albuns {
+        padding: 30px 20px 0px;
+    }
+
+    #imagem-inicial {
+        height: 420px;
+    }
+
+    .texto-inicial {
+        left: 6%;
+        right: 6%;
+    }
+
+    .texto-inicial h1 {
+        font-size: 28px;
+    }
+
+    .texto-inicial h2 {
+        font-size: 17px;
+    }
+
+    .titulo-secao {
+        font-size: 26px;
+    }
+
+    /* ADICIONADO (D5-A): História em 1 coluna (imagem, texto, imagem). */
+    .grade-historia {
+        grid-template-columns: 1fr;
+    }
+
+    /* ALTERADO (D3-A): era "height: 240px". Agora o vídeo usa a
+       proporção natural no celular, sem cortar a imagem. */
+    #estudio video {
+        height: auto;
+    }
+
+}
+
+/* Celular pequeno */
+@media (max-width: 420px) {
+
+    .grade-albuns {
+        grid-template-columns: 1fr;
+    }
+
+}
