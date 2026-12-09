@@ -55,6 +55,11 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "ghpages": {
+              "outputMode": "static",
+              "server": false,
+              "ssr": false
             }
           },
           "defaultConfiguration": "production"
@@ -73,6 +78,13 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        },
+        "deploy": {
+          "builder": "angular-cli-ghpages:deploy",
+          "options": {
+            "buildTarget": "sistema-fotos:build:production,ghpages",
+            "baseHref": "/NovoProjeto-Fotos/"
+          }
         }
       }
     }

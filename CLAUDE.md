@@ -103,6 +103,7 @@ Valem para qualquer parte, salvo se o usuário autorizar outra coisa na thread.
 - **Conferir classes mortas.** Classe no HTML sem regra em nenhum CSS (ex.: `imagempb`) é sinal de nome antigo. (Home)
 - **CLAUDE.md guarda lições, não diários.** (pedido do usuário)
 - **Comentário não é histórico.** Códigos do plano nos comentários ("ALTERADO (D1-B)") confundem; o histórico vai no relatório. (Home)
+- **Caminhos de imagem e vídeo sem "/" no início.** Use `img/...` e `video/...`, não `/img/...`. No GitHub Pages o site fica em `/NovoProjeto-Fotos/` (`baseHref` no `angular.json`), e o "/" faz o navegador procurar na raiz do domínio, onde as imagens não existem. (correção do site todo)
 - **Gravar na pasta real.** Na Home, as mudanças foram feitas primeiro numa cópia enviada ao Claude e não apareceram no VS Code. Sempre gravar no caminho da seção 3 e confirmar. (Home)
 
 ---

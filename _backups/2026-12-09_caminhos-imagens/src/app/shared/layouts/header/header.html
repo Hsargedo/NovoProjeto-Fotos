@@ -1,0 +1,15 @@
+
+  <section id="header">
+    <img src="/img/logo.png" id="logo">
+    <nav id="nav-bar">
+      <button routerLink="/home" class="nav-button">Home</button>
+      <button  routerLink="/catalogo-fotos" class="nav-button" >Álbuns</button>
+      <button routerLink="/servicos" class="nav-button" >Serviços</button>
+      <button routerLink="/orcamento" class="nav-button">Orçamento</button>
+    </nav>
+    @if (!estalogado()){
+        <button  routerLink="/login" id="login-button" >Login</button>
+      } @else{
+        <button  type="button" class="nav-button" (click)="sair()">Sair</button>
+      }
+</section>
